@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Models\Goal;
 use App\Models\User;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 
@@ -167,8 +166,9 @@ it('refuses to restore a goal into a full grid', function (): void {
 it("refuses to touch another member's goal", function (): void {
     Livewire::actingAs(User::factory()->create())
         ->test('pages::profile')
-        ->call('archiveGoal', Goal::factory()->create()->id);
-})->throws(ModelNotFoundException::class);
+        ->call('archiveGoal', Goal::factory()->create()->id)
+        ->assertNotFound();
+});
 
 it('updates the name and the timezone', function (): void {
     $user = User::factory()->create(['name' => 'Ana']);

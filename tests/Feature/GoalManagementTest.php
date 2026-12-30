@@ -11,7 +11,6 @@ use App\Models\Goal;
 use App\Models\Mark;
 use App\Models\User;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Livewire\Livewire;
 
 /*
@@ -442,8 +441,9 @@ it('keeps the profile screen from touching another member goal', function (): vo
 
     Livewire::actingAs($user)
         ->test('pages::profile')
-        ->call('archiveGoal', $foreign->id);
-})->throws(ModelNotFoundException::class);
+        ->call('archiveGoal', $foreign->id)
+        ->assertNotFound();
+});
 
 it('archives and restores from the profile screen', function (): void {
     $user = User::factory()->create();
