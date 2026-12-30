@@ -13,7 +13,6 @@ use App\Queries\MonthlyStandings;
 use App\ValueObjects\PulseEntry;
 use App\ValueObjects\Standing;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Livewire\Livewire;
 
 beforeEach(function (): void {
@@ -60,8 +59,9 @@ it('keeps another member from reacting to a private mark', function (): void {
 
     Livewire::actingAs($friend)
         ->test('feed')
-        ->call('react', $mark->id, 'muscle');
-})->throws(ModelNotFoundException::class);
+        ->call('react', $mark->id, 'muscle')
+        ->assertNotFound();
+});
 
 it('lets the owner react to their own private mark', function (): void {
     $owner = User::factory()->create();

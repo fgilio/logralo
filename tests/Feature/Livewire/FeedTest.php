@@ -12,7 +12,6 @@ use App\ValueObjects\FeedResult;
 use App\ValueObjects\MarkEntry;
 use App\ValueObjects\RecapEntry;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
 
@@ -263,8 +262,9 @@ it('keeps one reaction per member on the same card', function (): void {
 it('refuses to react to a mark that is not there', function (): void {
     Livewire::actingAs(User::factory()->create())
         ->test('feed')
-        ->call('react', '01HZZNOTAMARK', 'fire');
-})->throws(ModelNotFoundException::class);
+        ->call('react', '01HZZNOTAMARK', 'fire')
+        ->assertNotFound();
+});
 
 it('gives the newest mark of a day the cover, the next one half of it, and the rest rows', function (): void {
     $user = User::factory()->create();
